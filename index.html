@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ── Favicon ── -->
+    <link rel="icon" type="image/svg+xml" href="/anchor.svg" />
+
+    <!-- ── Page title ── -->
+    <title>ClearPort — Customs Document Search</title>
+    <meta name="description"
+      content="Search Nigeria Customs Service escort approval letters by container number. Instant results for clearing and forwarding operations at Port Harcourt." />
+
+    <!--
+      ── Google Fonts ──
+      Playfair Display — authoritative serif for headings
+      DM Sans          — clean, modern body text
+      JetBrains Mono   — container numbers (codes need to look like codes)
+
+      We load these from Google Fonts because they're cached across sites
+      and add zero build complexity. The fonts are preconnected for speed.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- React mounts here -->
+    <div id="root"></div>
+
+    <!-- Vite injects the bundled JS here at build time -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

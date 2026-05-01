@@ -1,0 +1,136 @@
+/*
+ * global.css
+ * -----------
+ * Global styles for ClearPort.
+ * Tailwind handles most of the work — this file only contains things
+ * that Tailwind can't do on its own (CSS variables, base resets,
+ * scrollbar styling, custom selection colour).
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties (variables) ──────────────────────────────────── */
+/* These mirror the Tailwind colour tokens so they're available in
+   any inline style or non-Tailwind CSS if needed. */
+:root {
+  --port-navy:  #0B1929;
+  --port-dark:  #112240;
+  --port-mid:   #1D3461;
+  --port-steel: #2E5090;
+  --port-blue:  #3A7BD5;
+  --amber-glow: #F59E0B;
+  --ink:        #E2E8F0;
+  --ink-muted:  #94A3B8;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Dark navy background everywhere — matches the maritime theme */
+body {
+  background-color: var(--port-navy);
+  color: var(--ink);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  /* Prevent horizontal scroll on mobile */
+  overflow-x: hidden;
+  /* Subtle dot-grid texture on the background for depth */
+  background-image: radial-gradient(
+    rgba(58, 123, 213, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+/* ── Text selection highlight ──────────────────────────────────────────── */
+/* Amber highlight matches the brand accent colour */
+::selection {
+  background-color: rgba(245, 158, 11, 0.35);
+  color: #fff;
+}
+
+/* ── Custom scrollbar (Webkit — Chrome/Safari/Edge) ──────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--port-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--port-mid);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--port-steel);
+}
+
+/* ── Utility classes that Tailwind doesn't cover out of the box ─────────── */
+@layer components {
+
+  /* Glass-morphism card — used for search results, modals */
+  .glass {
+    @apply bg-port-dark/80 backdrop-blur-md border border-port-mid/50;
+  }
+
+  /* Reusable input field style — used throughout admin forms */
+  .cp-input {
+    @apply w-full bg-port-navy border border-port-mid rounded-lg px-4 py-2.5
+           text-ink placeholder-ink-faint text-sm outline-none
+           focus:ring-2 focus:ring-port-blue focus:border-transparent
+           transition-all duration-150;
+  }
+
+  /* Primary button — amber accent */
+  .cp-btn {
+    @apply inline-flex items-center justify-center gap-2
+           px-5 py-2.5 rounded-lg font-medium text-sm
+           bg-amber-glow hover:bg-amber-light
+           text-port-navy transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed
+           focus:outline-none focus:ring-2 focus:ring-amber-glow/50;
+  }
+
+  /* Secondary button — ghost style */
+  .cp-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           px-5 py-2.5 rounded-lg font-medium text-sm
+           border border-port-mid text-ink-muted
+           hover:border-port-steel hover:text-ink
+           transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Container number chip — mono font, code-like appearance */
+  .container-chip {
+    @apply inline-flex items-center gap-1.5
+           font-mono text-xs font-medium
+           bg-port-mid/60 border border-port-steel/40
+           text-amber-glow px-2.5 py-1 rounded-md;
+  }
+
+  /* Shimmer loading skeleton */
+  .skeleton {
+    @apply bg-port-mid/40 rounded animate-pulse;
+    background: linear-gradient(
+      90deg,
+      rgba(46, 80, 144, 0.2) 25%,
+      rgba(46, 80, 144, 0.4) 50%,
+      rgba(46, 80, 144, 0.2) 75%
+    );
+    background-size: 400px 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+}
+
+/* ── PDF Viewer ──────────────────────────────────────────────────────────── */
+/* These classes manage the PDF.js canvas rendering inside the viewer */
+.pdf-canvas {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
